@@ -1,0 +1,70 @@
+<!doctype html><html lang="ru"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Экопункты Алматы — TazaAlmaty</title><link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;600;700;800&display=swap" rel="stylesheet"><link rel="stylesheet" href="style.css"><link rel="stylesheet" href="modern.css">
+<link rel="stylesheet" href="extra.css"></head><body data-page="map">
+<header><a class="brand" href="index.html"><img src="assets/logo.png" alt="TazaAlmaty"><b>TazaAlmaty</b></a><nav><a href="scan.html" data-i="navScan">AI Scan</a><a class="active" href="map.html" data-i="navMap">Экопункты</a><a href="learn.html">EcoLearn</a><a href="learn.html#rewards">EcoRewards</a><a href="impact.html" data-x="navImpact">Статистика</a>
+    <a href="impact.html#community" data-x="navCom">Сообщество</a>
+    <a href="about.html" data-x="navAbout">О проекте</a>
+    <a href="about.html#business" data-i="navBusiness">Бизнесу</a></nav><div class="header-actions"><button id="themeBtn" class="icon-btn" aria-label="Theme">🌙</button>
+    <div class="langs"><button data-lang="kk">ҚАЗ</button><button data-lang="ru" class="active">РУС</button><button data-lang="en">ENG</button></div><button id="authOpen" class="secondary small">Войти</button><button id="logoutBtn" class="secondary small hidden">Выйти</button>
+    <button id="burger" class="icon-btn" aria-label="Menu">☰</button></div></header>
+<main id="home">
+<section class="hero"><div><span class="pill">AI × ECO × ALMATY</span><h1 data-i="heroTitle">Сортируй умнее.<br>Делай Алматы чище.</h1><p data-i="heroText">Фото → AI → экопункт → подтверждённая сдача → EcoPoints → награды.</p><div class="actions"><a class="primary" href="scan.html" data-i="scanCta">📷 Распознать отход</a><a class="secondary" href="map.html" data-i="mapCta">⌖ Найти экопункт</a></div><div class="stats"><div><b id="pointsStat">0</b><span>EcoPoints</span></div><div><b id="scanStat">0</b><span data-i="myScans">моих сканирований</span></div><div><b id="userStat">Гость</b><span data-i="accountLabel">аккаунт</span></div></div></div><div class="heroCard"><img src="assets/plastic_bottle.png"><span class="ai">AI</span><h3>PET-пластик</h3><p data-i="heroRecycle">Можно переработать ✓</p><small data-i="heroPrep">Ополосните и сожмите бутылку</small><strong data-i="heroPoints">EcoPoints — после подтверждённой сдачи</strong></div></section>
+<section id="how"><div class="sectionHead"><span>★</span><h2 data-x="howT">Как это работает</h2></div><div id="howCards" class="how-grid"></div>
+<div class="sectionHead" style="margin-top:56px"><span>♻</span><h2 data-x="guideT">Справочник сортировки</h2></div><p class="sectionIntro" data-x="guideHint"></p><div id="guideCards" class="guide-grid"></div></section>
+
+<section id="account" class="account-card hidden"><div><span class="pill" data-i="cabinet">ЛИЧНЫЙ КАБИНЕТ</span><h2 id="profileName">Пользователь</h2><p id="profileEmail"></p><span id="profileLevel" class="level-badge">🌱 Новичок</span></div><div class="account-metrics"><div><b id="profilePoints">0</b><span>EcoPoints</span></div><div><b id="profileScans">0</b><span data-i="scans">сканирований</span></div><div><b id="profileDrops">0</b><span data-i="confirmedDrops">подтверждённых сдач</span></div></div></section>
+<section id="scan"><div class="sectionHead"><span>01</span><h2 data-i="scanTitle">AI распознавание отходов</h2></div><div class="scanner"><label id="drop"><input id="file" type="file" accept="image/*" capture="environment"><div class="camera">📷</div><b data-i="uploadTitle">Загрузите или сфотографируйте отход</b><small>JPG, PNG, WEBP</small></label><div id="result" class="result"><span class="muted" data-i="scanPlaceholder">Результат анализа появится здесь</span></div></div><div class="demo-row" id="demoRow"></div>
+  <p class="note" data-i="scanNote">AI определяет категорию и подсказывает способ обращения. Баллы за фотографию не начисляются.</p></section>
+<section id="history" class="hidden"><div class="sectionHead"><span>02</span><h2 data-i="historyTitle">История сканирований</h2></div><div id="historyList" class="history-list"><p class="muted" data-i="emptyHistory">История пока пуста.</p></div></section>
+<section id="map"><div class="sectionHead"><span>03</span><h2 data-i="mapTitle">Экопункты Алматы</h2></div><p class="sectionIntro" data-i="mapIntro">Выберите категорию. Перед поездкой рекомендуем проверить режим работы пункта.</p><div class="map-tools"><input id="districtSearch" type="search" autocomplete="off"></div>
+  <div id="mapFilters" class="filter-row"></div>
+  <div id="leafletMap"></div>
+  <p class="note" data-x="mapNote"></p><div id="pointsList" class="eco-grid"></div><p class="source-note"><span data-i="mapSource">Источник актуализации точек:</span> <a href="https://ecoalm.com/map" target="_blank" rel="noopener">ECO.ALM</a></p></section>
+<section id="learn"><div class="sectionHead"><span>04</span><h2>EcoLearn</h2></div><p class="sectionIntro" data-i="learnIntro">Короткое обучение: только то, что пригодится при сортировке.</p><div id="lessonCards" class="lesson-grid"></div><div class="quiz-box"><h3 data-i="quizTitle">Мини-тест</h3><div id="quiz"></div><button id="quizSubmit" class="primary" data-i="checkAnswers">Проверить ответы</button><p id="quizResult" class="quiz-result"></p></div></section>
+<section id="dropoff"><div class="sectionHead"><span>05</span><h2 data-i="dropTitle">Подтверждение сдачи</h2></div><div class="dropoff-grid"><div class="qr-demo"><div class="qr-pattern">▦</div><b>TazaAlmaty Demo EcoPoint</b><small data-i="qrCaption">Демонстрационный QR для защиты проекта</small></div><div><h3 data-i="dropHowTitle">Как начисляются EcoPoints?</h3><ol><li data-i="dropStep1">AI распознаёт отход — без начисления баллов.</li><li data-i="dropStep2">Пользователь сдаёт отход в зарегистрированном экопункте.</li><li data-i="dropStep3">QR/оператор подтверждает сдачу.</li><li data-i="dropStep4">Только после подтверждения начисляются EcoPoints.</li></ol><button id="demoConfirm" class="primary" data-i="demoConfirm">Подтвердить демо-сдачу (+25 EP)</button><p id="dropMessage" class="message success"></p><small class="muted" data-i="demoNote">В MVP это демонстрационный сценарий. В промышленной версии подтверждение выполняется сервером экопункта.</small></div></div></section>
+<section id="rewards"><div class="sectionHead"><span>06</span><h2>EcoRewards</h2></div><p class="sectionIntro" data-i="rewardsIntro">Баллы превращаются в мотивацию. Реальные предложения появятся после подключения партнёров.</p><div id="rewardCards" class="reward-grid"></div></section>
+<section id="impact">
+  <div class="sectionHead"><span>07</span><h2 data-x="impactT">Эффект и статистика</h2></div>
+  <div class="counters">
+    <div><b class="counter" data-to="12840">0</b><small data-x="c1"></small></div>
+    <div><b class="counter" data-to="38600">0</b><small data-x="c2"></small></div>
+    <div><b class="counter" data-to="2150">0</b><small data-x="c3"></small></div>
+    <div><b class="counter" data-to="14">0</b><small data-x="c4"></small></div>
+  </div>
+  <div class="charts">
+    <div class="chart-card wide"><h3 data-x="ch1"></h3><canvas id="chLine"></canvas></div>
+    <div class="chart-card"><h3 data-x="ch2"></h3><canvas id="chDon"></canvas></div>
+    <div class="chart-card"><h3 data-x="ch3"></h3><canvas id="chBar"></canvas></div>
+  </div>
+  <p class="note" data-x="demoNote"></p>
+</section>
+
+<section id="community">
+  <div class="sectionHead"><span>08</span><h2 data-x="comT">Эко-сообщество</h2></div>
+  <div class="com-grid">
+    <div class="lb-box"><h3 data-x="lbT"></h3><ol id="lbList" class="lb"></ol></div>
+    <div>
+      <h3 data-x="revT"></h3>
+      <div id="revList" class="rev-list"></div>
+      <div class="rev-form">
+        <input id="rvName" maxlength="40">
+        <select id="rvStars"><option value="5">★★★★★</option><option value="4">★★★★☆</option><option value="3">★★★☆☆</option><option value="2">★★☆☆☆</option><option value="1">★☆☆☆☆</option></select>
+        <textarea id="rvText" maxlength="300"></textarea>
+        <button id="rvSend" class="primary"></button>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="about">
+  <div class="sectionHead"><span>09</span><h2 data-x="aboutT">О проекте</h2></div>
+  <div id="aboutGrid" class="about-grid"></div>
+</section>
+
+<section id="business" class="business"><div><span class="pill">TAZAALMATY BUSINESS</span><h2 data-i="businessTitle">Экология, которая создаёт ценность для бизнеса</h2><p data-i="businessText">Партнёры смогут размещать EcoRewards, запускать экологические кампании и получать агрегированную статистику.</p><button class="primary" id="partnerBtn" data-i="partnerBtn">Оставить заявку партнёра</button></div><div class="dashboard"><div><span data-i="campaignConcept">Концепт кампании</span><b data-i="campaignName">«Сдай PET — получи бонус»</b></div><div class="metrics"><p><b>1 284</b><small data-i="participants">участника</small></p><p><b>438 кг</b><small data-i="collected">собрано</small></p><p><b>312</b><small data-i="newClients">новых клиентов</small></p></div><em data-i="demoMetrics">Демонстрационные показатели бизнес-модели, не фактические результаты.</em></div></section>
+<section class="mobile"><div><span class="pill">TAZAALMATY MOBILE</span><h2 data-i="mobileTitle">Сайт — основа. Приложение — мобильное дополнение.</h2><p data-i="mobileText">Единый Firebase-аккаунт: камера, GPS, QR-подтверждение и уведомления в Android-приложении.</p></div><div class="phone"><div>🌿<b>TazaAlmaty</b><button>📷 AI Scan</button><button>⌖ EcoMap</button><button>🏆 EcoPoints</button></div></div></section>
+</main><footer><b>TazaAlmaty</b><span>AI-powered eco platform • Almaty • 2026</span></footer>
+<div id="authModal" class="modal hidden"><div class="modal-card"><button id="authClose" class="close">×</button><span class="pill">TAZAALMATY ID</span><h2 id="authTitle">Вход</h2><div id="nameWrap" class="hidden"><label><span data-i="fullName">ФИО</span><input id="fullName" autocomplete="name"></label></div><label><span>Email</span><input id="email" type="email" inputmode="email" autocomplete="email" autocapitalize="off" spellcheck="false" maxlength="80" placeholder="name@mail.com"></label><div id="phoneWrap" class="hidden"><label><span id="regPhoneL">Телефон</span><input id="regPhone" type="tel" inputmode="tel" autocomplete="tel" placeholder="+7 (7XX) XXX-XX-XX" maxlength="18"></label></div><label><span data-i="password">Пароль</span><input id="password" type="password" autocomplete="current-password"></label><button id="authSubmit" class="primary full">Войти</button><button id="authSwitch" class="link-btn">Нет аккаунта? Зарегистрироваться</button><p id="authMessage" class="message"></p></div></div>
+<div id="partnerModal" class="modal hidden"><div class="modal-card"><button id="partnerClose" class="close" type="button">×</button><span class="pill">TAZAALMATY BUSINESS</span><h2 id="partnerTitle">Заявка партнёра</h2><label><span id="pCompanyL">Название компании</span><input id="pCompany" maxlength="80" autocomplete="organization"></label><label><span>Email</span><input id="pEmail" type="email" inputmode="email" autocomplete="email" autocapitalize="off" spellcheck="false" maxlength="80" placeholder="name@company.com"></label><label><span id="pPhoneL">Телефон</span><input id="pPhone" type="tel" inputmode="tel" autocomplete="tel" placeholder="+7 (7XX) XXX-XX-XX" maxlength="18"></label><button id="partnerSubmit" class="primary full" type="button">Отправить заявку</button><p id="partnerMessage" class="message"></p></div></div>
+<script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-app-compat.js"></script><script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-auth-compat.js"></script><script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-firestore-compat.js"></script><script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.1/dist/chart.umd.min.js"></script>
+<script src="app.js"></script>
+<script src="extra.js"></script></body></html>
