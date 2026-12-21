@@ -53,7 +53,7 @@ main{display:block;overflow-x:clip;min-height:60vh;outline:0}
 /* ---- шапка (плавающая «таблетка») ---- */
 .site-header{position:sticky;top:12px;z-index:50;width:min(1240px,calc(100% - 28px));height:var(--header-h);margin:12px auto 0;padding:0 12px 0 22px;display:flex;align-items:center;gap:16px;border-radius:999px;background:var(--header-bg);backdrop-filter:blur(18px) saturate(180%);-webkit-backdrop-filter:blur(18px) saturate(180%);border:1px solid var(--line);box-shadow:var(--shadow-md)}
 .brand{display:flex;align-items:center;gap:10px;font-size:20px;text-decoration:none;color:var(--ink)}
-.brand img{width:38px;height:38px;object-fit:contain;border-radius:10px;background:#fff}
+.brand img{width:46px;height:46px;object-fit:contain;border-radius:10px;background:#fff}
 .brand b{font-weight:800;letter-spacing:-.03em}
 .site-header nav{display:flex;gap:2px;margin-left:auto}
 .site-header nav a{padding:8px 11px;border-radius:999px;font-weight:600;font-size:13px;white-space:nowrap;text-decoration:none;color:var(--muted);transition:background .2s,color .2s}
