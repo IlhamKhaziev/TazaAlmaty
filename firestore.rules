@@ -1,0 +1,144 @@
+rules_version = '2';
+
+/* =====================================================================
+   TazaAlmaty — правила Cloud Firestore
+   Принципы:
+   • по умолчанию всё запрещено — разрешено только то, что описано ниже;
+   • пользователь видит и меняет только свои данные;
+   • клиент НЕ может задать себе произвольные ecoPoints / confirmedDrops / level / demoDropAt:
+     единственный разрешённый путь — «демо-подтверждение сдачи»: ровно +25 EP, +1 сдача,
+     метка времени = серверному времени и не чаще раза в 60 секунд (иначе запись отклоняется);
+   • время всегда задаётся сервером (request.time), клиентским часам не доверяем.
+   Константы 25 и 60 должны совпадать с dropPoints / dropCooldownSec в config.js.
+   В боевой версии начисление баллов переносится на сервер (Cloud Function / Admin SDK),
+   а ветка «демо-подтверждение» ниже — удаляется.
+   ===================================================================== */
+service cloud.firestore {
+  match /databases/{database}/documents {
+
+    /* ---------- вспомогательные функции ---------- */
+    function signedIn() { return request.auth != null; }
+    function isOwner(uid) { return signedIn() && request.auth.uid == uid; }
+    function isStr(v, min, max) { return v is string && v.size() >= min && v.size() <= max; }
+    function phoneOk(v) { return v is string && v.matches('^\\+7 \\(\\d{3}\\) \\d{3}-\\d{2}-\\d{2}$'); }
+    function emailOk(v) { return v is string && v.size() <= 80 && v.matches('^[A-Za-z0-9._%+-]+@[A-Za-z0-9-]+(\\.[A-Za-z0-9-]+)*\\.[A-Za-z]{2,}$'); }
+    function levelFor(p) { return p >= 1000 ? 'ambassador' : (p >= 500 ? 'hero' : (p >= 150 ? 'activist' : 'beginner')); }
+    function categoryOk(c) { return c in ['plastic', 'glass', 'paper', 'metal', 'organic', 'battery', 'electronics', 'textile', 'hazardous', 'other']; }
+
+    /* ---------- профили ---------- */
+    match /users/{userId} {
+      allow read: if isOwner(userId);
+
+      // создать можно только свой профиль, только «с нуля»
+      allow create: if isOwner(userId)
+        && request.resource.data.keys().hasOnly(['fullName', 'email', 'phone', 'role', 'ecoPoints', 'confirmedDrops', 'level', 'createdAt'])
+        && request.resource.data.keys().hasAll(['fullName', 'email', 'role', 'ecoPoints', 'confirmedDrops', 'level', 'createdAt'])
+        && isStr(request.resource.data.fullName, 1, 60)
+        && request.resource.data.email == request.auth.token.email
+        && (!('phone' in request.resource.data) || phoneOk(request.resource.data.phone))
+        && request.resource.data.role == 'user'
+        && request.resource.data.ecoPoints == 0
+        && request.resource.data.confirmedDrops == 0
+        && request.resource.data.level == 'beginner'
+        && request.resource.data.createdAt == request.time;
+
+      allow update: if isOwner(userId) && (
+        // (1) редактирование профиля: только имя и телефон
+        (request.resource.data.diff(resource.data).affectedKeys().hasOnly(['fullName', 'phone'])
+          && isStr(request.resource.data.fullName, 1, 60)
+          && (!('phone' in request.resource.data) || phoneOk(request.resource.data.phone)))
+        ||
+        // (2) демо-подтверждение сдачи: +25 EP, +1 сдача, пауза ≥ 60 с (по серверному времени)
+        (request.resource.data.diff(resource.data).affectedKeys().hasOnly(['ecoPoints', 'confirmedDrops', 'level', 'demoDropAt'])
+          && resource.data.ecoPoints is int
+          && resource.data.confirmedDrops is int
+          && request.resource.data.ecoPoints == resource.data.ecoPoints + 25
+          && request.resource.data.confirmedDrops == resource.data.confirmedDrops + 1
+          && request.resource.data.level == levelFor(request.resource.data.ecoPoints)
+          && request.resource.data.demoDropAt == request.time
+          && (!(resource.data.get('demoDropAt', null) is timestamp)
+              || request.time >= resource.data.demoDropAt + duration.value(60, 's')))
+      );
+
+      allow delete: if false;
+    }
+
+    /* ---------- история сканирований ---------- */
+    match /scans/{scanId} {
+      allow read: if signedIn() && resource.data.userId == request.auth.uid;
+
+      allow create: if signedIn()
+        && request.resource.data.keys().hasOnly(['userId', 'wasteType', 'category', 'recyclable', 'disposal', 'recommendation', 'confidence', 'ecoPointsPotential', 'status', 'createdAt'])
+        && request.resource.data.keys().hasAll(['userId', 'wasteType', 'category', 'recyclable', 'disposal', 'recommendation', 'confidence', 'ecoPointsPotential', 'status', 'createdAt'])
+        && request.resource.data.userId == request.auth.uid
+        && isStr(request.resource.data.wasteType, 1, 120)
+        && categoryOk(request.resource.data.category)
+        && request.resource.data.recyclable is bool
+        && isStr(request.resource.data.disposal, 0, 240)
+        && isStr(request.resource.data.recommendation, 0, 500)
+        && request.resource.data.confidence is number
+        && request.resource.data.confidence >= 0 && request.resource.data.confidence <= 1
+        && request.resource.data.ecoPointsPotential is int
+        && request.resource.data.ecoPointsPotential >= 0 && request.resource.data.ecoPointsPotential <= 20
+        && request.resource.data.status == 'recognized'
+        && request.resource.data.createdAt == request.time;
+
+      allow update: if false;
+      allow delete: if signedIn() && resource.data.userId == request.auth.uid;
+    }
+
+    /* ---------- журнал подтверждённых сдач ---------- */
+    match /drops/{dropId} {
+      allow read: if signedIn() && resource.data.userId == request.auth.uid;
+
+      // запись допустима только вместе с легальным обновлением профиля (одна транзакция)
+      allow create: if signedIn()
+        && request.resource.data.keys().hasOnly(['userId', 'points', 'source', 'createdAt'])
+        && request.resource.data.keys().hasAll(['userId', 'points', 'source', 'createdAt'])
+        && request.resource.data.userId == request.auth.uid
+        && request.resource.data.points == 25
+        && request.resource.data.source == 'demo'
+        && request.resource.data.createdAt == request.time
+        && getAfter(/databases/$(database)/documents/users/$(request.auth.uid)).data.get('demoDropAt', null) == request.time;
+
+      allow update, delete: if false;
+    }
+
+    /* ---------- заявки партнёров: создавать может любой, читать — только администратор через консоль ---------- */
+    match /partnerRequests/{requestId} {
+      allow create: if request.resource.data.keys().hasOnly(['company', 'email', 'phone', 'lang', 'userId', 'createdAt'])
+        && request.resource.data.keys().hasAll(['company', 'email', 'phone', 'lang', 'userId', 'createdAt'])
+        && isStr(request.resource.data.company, 2, 80)
+        && emailOk(request.resource.data.email)
+        && phoneOk(request.resource.data.phone)
+        && request.resource.data.lang in ['ru', 'kk', 'en']
+        && (request.resource.data.userId == null || (signedIn() && request.resource.data.userId == request.auth.uid))
+        && request.resource.data.createdAt == request.time;
+
+      allow read, update, delete: if false;
+    }
+
+    /* ---------- отзывы: читают все, пишут вошедшие пользователи ---------- */
+    match /reviews/{reviewId} {
+      allow read: if true;
+
+      allow create: if signedIn()
+        && request.resource.data.keys().hasOnly(['userId', 'name', 'stars', 'text', 'createdAt'])
+        && request.resource.data.keys().hasAll(['userId', 'name', 'stars', 'text', 'createdAt'])
+        && request.resource.data.userId == request.auth.uid
+        && isStr(request.resource.data.name, 2, 40)
+        && request.resource.data.stars is int
+        && request.resource.data.stars >= 1 && request.resource.data.stars <= 5
+        && isStr(request.resource.data.text, 3, 300)
+        && request.resource.data.createdAt == request.time;
+
+      allow update, delete: if false;   // модерация — через консоль Firebase / Admin SDK
+    }
+
+    /* ---------- награды EcoRewards: читают все, редактирует только администратор (консоль) ---------- */
+    match /rewards/{rewardId} {
+      allow read: if true;
+      allow write: if false;
+    }
+  }
+}

@@ -1,0 +1,14 @@
+{
+  "name": "tazaalmaty-web",
+  "version": "4.0.0",
+  "description": "TazaAlmaty — AI-платформа раздельного сбора отходов для Алматы",
+  "private": true,
+  "type": "module",
+  "engines": { "node": ">=18" },
+  "scripts": {
+    "dev": "vercel dev",
+    "build:pages": "node scripts/build-pages.mjs",
+    "check": "node scripts/check.mjs",
+    "test": "node scripts/check.mjs"
+  }
+}

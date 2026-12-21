@@ -1,0 +1,134 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title data-i18n="pageTitle_about">О проекте и бизнесу — TazaAlmaty</title>
+<meta name="description" content="TazaAlmaty — платформа раздельного сбора в Алматы: ИИ-сканер отходов, карта экопунктов, обучение и EcoPoints." data-i18n-meta="metaDesc">
+<meta name="theme-color" content="#059669">
+<meta name="color-scheme" content="light dark">
+<meta property="og:type" content="website">
+<meta property="og:title" content="О проекте и бизнесу — TazaAlmaty">
+<meta property="og:description" content="TazaAlmaty — платформа раздельного сбора в Алматы: ИИ-сканер отходов, карта экопунктов, обучение и EcoPoints.">
+<link rel="icon" type="image/png" href="assets/logo.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+<link rel="stylesheet" href="modern.css">
+<link rel="stylesheet" href="extra.css">
+<script>(function(){document.documentElement.classList.add('js');try{var t=localStorage.getItem('tazaTheme');if(!t)t=matchMedia('(prefers-color-scheme:dark)').matches?'dark':'light';document.documentElement.dataset.theme=t}catch(e){document.documentElement.dataset.theme='light'}})()</script>
+</head>
+<body data-page="about">
+<a class="skip-link" href="#main" data-i18n="skip">К основному содержимому</a>
+<header class="site-header">
+  <a class="brand" href="index.html" aria-label="TazaAlmaty"><img src="assets/logo.png" alt="" width="38" height="38"><b>TazaAlmaty</b></a>
+  <nav id="mainNav" data-i18n-aria="mainNavLabel" aria-label="Основная навигация">
+    <a href="scan.html" data-i18n="navScan">AI Scan</a>
+    <a href="map.html" data-i18n="navMap">Экопункты</a>
+    <a href="learn.html">EcoLearn</a>
+    <a href="learn.html#rewards">EcoRewards</a>
+    <a href="impact.html" data-i18n="navImpact">Статистика</a>
+    <a href="impact.html#community" data-i18n="navCom">Сообщество</a>
+    <a href="about.html" aria-current="page" data-i18n="navAbout">О проекте</a>
+    <a href="about.html#business" data-i18n="navBusiness">Бизнесу</a>
+  </nav>
+  <div class="header-actions">
+    <button id="themeBtn" class="icon-btn" type="button" data-i18n-aria="themeToDark" aria-label="Включить тёмную тему">🌙</button>
+    <div class="langs" role="group" data-i18n-aria="langLabel" aria-label="Язык интерфейса">
+      <button type="button" data-lang="kk" lang="kk" aria-pressed="false">ҚАЗ</button>
+      <button type="button" data-lang="ru" lang="ru" aria-pressed="true" class="active">РУС</button>
+      <button type="button" data-lang="en" lang="en" aria-pressed="false">ENG</button>
+    </div>
+    <button data-i18n="login" id="authOpen" class="secondary small" type="button">Войти</button>
+    <button data-i18n="logout" id="logoutBtn" class="secondary small hidden" type="button">Выйти</button>
+    <button id="burger" class="icon-btn" type="button" aria-expanded="false" aria-controls="mainNav" data-i18n-aria="menu" aria-label="Меню">☰</button>
+  </div>
+</header>
+<div id="netBanner" class="net-banner hidden" role="status" aria-live="polite"></div>
+<main id="main" tabindex="-1">
+<section id="about" aria-labelledby="about-title">
+  <div class="sectionHead"><span class="num" aria-hidden="true">01</span><h1 data-i18n="aboutT" id="about-title">О проекте</h1></div>
+  <div class="about-grid">
+    <article class="about-card"><h3>🌍 <span data-i18n="a1t">Социальная значимость</span></h3><p data-i18n="a1d">Раздельный сбор в городе упирается в привычку и в информацию: люди не знают, что и как сдавать, и где принимают. TazaAlmaty снимает эти барьеры: подсказывает категорию по фото, показывает ближайший пункт и мотивирует баллами.</p></article>
+    <article class="about-card"><h3>🧩 <span data-i18n="a2t">Архитектура решения</span></h3>
+      <div class="arch"><span>🌐 Frontend<br><small>HTML · CSS · JS</small></span><b aria-hidden="true">→</b><span>⚡ Vercel<br><small>/api/analyze-waste</small></span><b aria-hidden="true">→</b><span>🧠 AI Vision<br><small>OpenAI</small></span></div>
+      <div class="arch"><span>🔐 Firebase Auth</span><b aria-hidden="true">+</b><span>🗄 Firestore</span><b aria-hidden="true">+</b><span>🗺 Google Maps · 📊 Chart.js</span></div>
+    </article>
+    <article class="about-card"><h3>🚀 <span data-i18n="a3t">Дорожная карта</span></h3><ul id="roadList" class="road"><li>2026 — MVP в Алматы: ИИ-сканер, карта, EcoPoints</li><li>2027 — партнёры-пункты приёма, серверное подтверждение сдачи</li><li>2027–28 — Астана, Шымкент и другие города РК</li><li>Далее — мобильное приложение и бизнес-кампании</li></ul></article>
+  </div>
+</section>
+<section id="business" class="business" aria-labelledby="business-title">
+  <div>
+    <span class="pill">TAZAALMATY BUSINESS</span>
+    <h2 data-i18n="businessTitle" id="business-title">Экология, которая создаёт ценность для бизнеса</h2>
+    <p data-i18n="businessText">Партнёры смогут размещать EcoRewards, запускать экологические кампании и получать агрегированную статистику.</p>
+    <button data-i18n="partnerBtn" id="partnerBtn" class="primary" type="button" aria-haspopup="dialog">Оставить заявку партнёра</button>
+  </div>
+  <div class="dashboard">
+    <div><span data-i18n="campaignConcept">Концепт кампании</span><b data-i18n="campaignName">«Сдай PET — получи бонус»</b></div>
+    <div class="metrics">
+      <p><b>1 284</b><small data-i18n="participants">участника</small></p>
+      <p><b data-i18n="metricKg">438 кг</b><small data-i18n="collected">собрано</small></p>
+      <p><b>312</b><small data-i18n="newClients">новых клиентов</small></p>
+    </div>
+    <em data-i18n="demoMetrics">Демонстрационные показатели бизнес-модели, не фактические результаты.</em>
+  </div>
+</section>
+<section class="mobile" aria-labelledby="mobile-title">
+  <div>
+    <span class="pill">TAZAALMATY MOBILE</span>
+    <h2 data-i18n="mobileTitle" id="mobile-title">Сайт — основа. Приложение — мобильное дополнение.</h2>
+    <p data-i18n="mobileText">Единый Firebase-аккаунт: камера, GPS, QR-подтверждение и уведомления в Android-приложении.</p>
+  </div>
+  <div class="phone" aria-hidden="true"><div>🌿<b>TazaAlmaty</b><span class="phone-btn">📷 AI Scan</span><span class="phone-btn">⌖ EcoMap</span><span class="phone-btn">🏆 EcoPoints</span></div></div>
+</section>
+</main>
+<noscript><p class="noscript">Для работы сайта включите JavaScript.</p></noscript>
+<footer>
+  <b>TazaAlmaty</b>
+  <span data-i18n="footerText">AI-платформа раздельного сбора • Алматы • 2026</span>
+</footer>
+<div id="toasts" role="status" aria-live="polite"></div>
+<div id="authModal" class="modal hidden">
+  <div class="modal-card" role="dialog" aria-modal="true" aria-labelledby="authTitle" tabindex="-1">
+    <button id="authClose" class="close" type="button" data-i18n-aria="close" aria-label="Закрыть">×</button>
+    <span class="pill">TAZAALMATY ID</span>
+    <h2 data-i18n="authTitle" id="authTitle">Вход</h2>
+    <form id="authForm" novalidate>
+      <div id="nameWrap" class="hidden"><div class="field"><label for="fullName"><span data-i18n="fullName">ФИО</span></label><input id="fullName" name="name" autocomplete="name" maxlength="60" required><small class="field-error" id="fullName-err" role="alert"></small></div></div>
+      <div class="field"><label for="email"><span data-i18n="emailLabel">Email</span></label><input id="email" name="email" type="email" inputmode="email" autocomplete="email" autocapitalize="off" spellcheck="false" maxlength="80" placeholder="name@mail.com" required><small class="field-error" id="email-err" role="alert"></small></div>
+      <div id="phoneWrap" class="hidden"><div class="field"><label for="regPhone"><span data-i18n="phone">Телефон</span></label><input id="regPhone" name="tel" type="tel" inputmode="tel" autocomplete="tel" placeholder="+7 (7XX) XXX-XX-XX" maxlength="18" required><small class="field-error" id="regPhone-err" role="alert"></small></div></div>
+      <div class="field"><label for="password"><span data-i18n="password">Пароль</span></label><div class="pw"><input id="password" name="password" type="password" autocomplete="current-password" minlength="6" maxlength="128" required><button id="pwToggle" class="pw-toggle" type="button" aria-pressed="false" data-i18n-aria="showPassword" aria-label="Показать пароль">👁</button></div><small class="field-error" id="password-err" role="alert"></small></div>
+      <button data-i18n="forgot" id="forgotBtn" class="link-btn" type="button">Забыли пароль?</button>
+      <button data-i18n="login" id="authSubmit" class="primary full" type="submit">Войти</button>
+    </form>
+    <button data-i18n="switchReg" id="authSwitch" class="link-btn" type="button">Нет аккаунта? Зарегистрироваться</button>
+    <p id="authMessage" class="message" role="alert"></p>
+  </div>
+</div>
+<div id="partnerModal" class="modal hidden">
+  <div class="modal-card" role="dialog" aria-modal="true" aria-labelledby="partnerTitle" tabindex="-1">
+    <button id="partnerClose" class="close" type="button" data-i18n-aria="close" aria-label="Закрыть">×</button>
+    <span class="pill">TAZAALMATY BUSINESS</span>
+    <h2 data-i18n="partnerTitle" id="partnerTitle">Заявка партнёра</h2>
+    <form id="partnerForm" novalidate>
+      <div class="field"><label for="pCompany"><span data-i18n="company">Название компании</span></label><input id="pCompany" name="organization" maxlength="80" autocomplete="organization" required><small class="field-error" id="pCompany-err" role="alert"></small></div>
+      <div class="field"><label for="pEmail"><span data-i18n="emailLabel">Email</span></label><input id="pEmail" name="email" type="email" inputmode="email" autocomplete="email" autocapitalize="off" spellcheck="false" maxlength="80" placeholder="name@company.com" required><small class="field-error" id="pEmail-err" role="alert"></small></div>
+      <div class="field"><label for="pPhone"><span data-i18n="phone">Телефон</span></label><input id="pPhone" name="tel" type="tel" inputmode="tel" autocomplete="tel" placeholder="+7 (7XX) XXX-XX-XX" maxlength="18" required><small class="field-error" id="pPhone-err" role="alert"></small></div>
+      <button data-i18n="partnerSend" id="partnerSubmit" class="primary full" type="submit">Отправить заявку</button>
+    </form>
+    <p id="partnerMessage" class="message" role="status" aria-live="polite"></p>
+  </div>
+</div>
+<script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-app-compat.js" defer></script>
+<script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-auth-compat.js" defer></script>
+<script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-firestore-compat.js" defer></script>
+
+<script src="config.js" defer></script>
+<script src="i18n.js" defer></script>
+<script src="data.js" defer></script>
+<script src="app.js" defer></script>
+<script src="extra.js" defer></script>
+</body>
+</html>
